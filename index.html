@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>MBTI風診断</title>
+</head>
+<body>
+  <h1>MBTI風診断テスト</h1>
+
+  <!-- 質問フォーム -->
+  <form id="quiz">
+    <p>Q1. 大人数と一緒にいるとエネルギーが湧く</p>
+    <label><input type="radio" name="q1" value="E"> はい</label>
+    <label><input type="radio" name="q1" value="I"> いいえ</label>
+
+    <p>Q2. 計画より直感を信じることが多い</p>
+    <label><input type="radio" name="q2" value="N"> はい</label>
+    <label><input type="radio" name="q2" value="S"> いいえ</label>
+
+    <p>Q3. 人の感情に共感する方だ</p>
+    <label><input type="radio" name="q3" value="F"> はい</label>
+    <label><input type="radio" name="q3" value="T"> いいえ</label>
+
+    <p>Q4. 締め切りが迫っても柔軟に動ける</p>
+    <label><input type="radio" name="q4" value="P"> はい</label>
+    <label><input type="radio" name="q4" value="J"> いいえ</label>
+
+    <br><br>
+    <button type="button" onclick="calculate()">診断する</button>
+  </form>
+
+  <div id="result" style="margin-top:20px; font-size:20px; font-weight:bold;"></div>
+
+  <!-- 👇ここにJavaScriptを直接書く -->
+  <script>
+    function calculate() {
+      const data = new FormData(document.getElementById("quiz"));
+      let counts = {E:0, I:0, N:0, S:0, F:0, T:0, J:0, P:0};
+
+      for (let [q, v] of data.entries()) {
+        counts[v]++;
+      }
+
+      // 各軸ごとに判定
+      let type = "";
+      type += (counts["E"] >= counts["I"]) ? "E" : "I";
+      type += (counts["N"] >= counts["S"]) ? "N" : "S";
+      type += (counts["F"] >= counts["T"]) ? "F" : "T";
+      type += (counts["J"] >= counts["P"]) ? "J" : "P";
+
+      document.getElementById("result").innerHTML =
+        "あなたのタイプは <span style='color:blue'>" + type + "</span> です！";
+    }
+  </script>
+</body>
+</html>
